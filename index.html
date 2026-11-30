@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest | Premium Online Bookstore</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#" class="logo">BOOK<span>NEST.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button onclick="showWishlist()">♡ Wishlist <span id="wish-count">0</span></button>
+        <button onclick="toggleCart()">🛒 Cart <span id="cart-count">0</span></button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h1>Escape into<br>a world of <i>stories.</i></h1>
+        <p>Discover books that inspire, entertain and transform your world. Your next favourite read is waiting.</p>
+        <a href="#shop" class="primary-btn">Explore Collection →</a>
+
+        <div class="hero-stats">
+            <div><strong>500+</strong><small>Books</small></div>
+            <div><strong>20+</strong><small>Categories</small></div>
+            <div><strong>4.9★</strong><small>Reader Rating</small></div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900" alt="Beautiful library">
+        <div class="floating-card">
+            <span>✦ READER'S PICK</span>
+            <h3>Find your next<br>great read.</h3>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div>🚚 <span><b>Free Delivery</b><small>On orders above ₹999</small></span></div>
+    <div>📚 <span><b>Wide Collection</b><small>Books for every reader</small></span></div>
+    <div>🔒 <span><b>Secure Shopping</b><small>Safe shopping experience</small></span></div>
+    <div>💬 <span><b>Reader Support</b><small>We're here to help</small></span></div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">BROWSE YOUR INTEREST</span>
+            <h2>Explore Categories</h2>
+        </div>
+    </div>
+
+    <div class="category-grid">
+        <button onclick="selectCategory('Fiction')">📖 <span>Fiction</span></button>
+        <button onclick="selectCategory('Technology')">💻 <span>Technology</span></button>
+        <button onclick="selectCategory('Self-Help')">🌱 <span>Self-Help</span></button>
+        <button onclick="selectCategory('Science')">🔬 <span>Science</span></button>
+        <button onclick="selectCategory('Business')">💼 <span>Business</span></button>
+        <button onclick="selectCategory('All')">📚 <span>All Books</span></button>
+    </div>
+</section>
+
+<!-- BOOK SHOP -->
+<section class="section shop-section" id="shop">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">CURATED FOR YOU</span>
+            <h2>Discover Our Books</h2>
+            <p>Handpicked stories worth your time.</p>
+        </div>
+    </div>
+
+    <div class="shop-tools">
+        <input type="text" id="search" placeholder="Search books, authors...">
+
+        <select id="sort" onchange="sortBooks()">
+            <option value="default">Sort By: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+        </select>
+    </div>
+
+    <div class="filter-row">
+        <button class="filter active" onclick="selectCategory('All')">All</button>
+        <button class="filter" onclick="selectCategory('Fiction')">Fiction</button>
+        <button class="filter" onclick="selectCategory('Technology')">Technology</button>
+        <button class="filter" onclick="selectCategory('Self-Help')">Self-Help</button>
+        <button class="filter" onclick="selectCategory('Science')">Science</button>
+        <button class="filter" onclick="selectCategory('Business')">Business</button>
+    </div>
+
+    <div class="book-grid" id="book-grid"></div>
+
+</section>
+
+<!-- PROMOTION -->
+<section class="promo">
+    <div>
+        <span class="eyebrow">A LITTLE SOMETHING FOR YOU</span>
+        <h2>Good books.<br>Better prices.</h2>
+        <p>Enjoy special discounts on selected titles.</p>
+        <a href="#shop" class="primary-btn">Shop Now →</a>
+    </div>
+    <div class="promo-icon">📚</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+    <span class="eyebrow">OUR STORY</span>
+    <h2>More than just a bookstore.</h2>
+    <p>BookNest is an online bookstore created for curious minds and passionate readers. We bring together knowledge, imagination and inspiration in one place. From timeless classics to modern discoveries, find a book that speaks to you.</p>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <h2>Stay in the reading loop.</h2>
+    <p>Discover new books and exciting offers.</p>
+    <form onsubmit="subscribe(event)">
+        <input type="email" id="email" placeholder="Enter your email address" required>
+        <button>Subscribe</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <h2>BOOKNEST.</h2>
+        <p>Every book opens a new world.</p>
+    </div>
+    <p>© 2026 BookNest. All Rights Reserved.</p>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <h2>Your Shopping Bag</h2>
+        <button onclick="toggleCart()">✕</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-bottom">
+        <div class="coupon">
+            <input type="text" id="coupon" placeholder="Enter code: BOOK10">
+            <button onclick="applyCoupon()">Apply</button>
+        </div>
+
+        <p>Subtotal: ₹<span id="subtotal">0</span></p>
+        <p>Discount: ₹<span id="discount">0</span></p>
+        <h3>Total: ₹<span id="total">0</span></h3>
+
+        <button class="primary-btn full" onclick="checkout()">Proceed to Checkout →</button>
+    </div>
+</aside>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal" id="product-modal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeProduct()">✕</button>
+        <div id="product-details"></div>
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkout-modal">
+    <div class="modal-box checkout-box">
+        <button class="modal-close" onclick="closeCheckout()">✕</button>
+        <h2>Complete Your Order</h2>
+        <p>Enter your delivery details below.</p>
+
+        <form id="checkout-form" onsubmit="placeOrder(event)">
+            <input type="text" id="customer-name" placeholder="Full Name" required>
+            <input type="email" id="customer-email" placeholder="Email Address" required>
+            <input type="tel" id="customer-phone" placeholder="Phone Number" pattern="[0-9]{10}" required>
+            <textarea id="customer-address" placeholder="Delivery Address" required></textarea>
+
+            <button class="primary-btn full">Place Order</button>
+        </form>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
